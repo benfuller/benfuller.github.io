@@ -191,8 +191,8 @@ ROLES = [
         "meta_link": ("Inunity", "https://www.inunity.com"),
         "logos": [("nymblr.png", "Nymblr", "")],
         "bullets": [
-            T("Built the full platform from the first commit on AWS, including a production ranking and lead-scoring engine serving 135M+ records at sub-second retrieval, with an OpenAI-driven lead-scoring engine in production from 2022.",
-              "Construí toda la plataforma desde el primer commit en AWS, incluido un motor de ranking y scoring de leads en producción que sirve más de 135 millones de registros con recuperación en menos de un segundo, con un motor de scoring de leads basado en OpenAI en producción desde 2022."),
+            T("Built the full platform from the first commit on AWS, including a production ranking and lead-scoring engine serving 135M+ records at sub-second retrieval, OpenAI-driven and in production from 2022.",
+              "Construí toda la plataforma desde el primer commit en AWS, incluido un motor de ranking y scoring de leads en producción que sirve más de 135 millones de registros con recuperación en menos de un segundo, basado en OpenAI y en producción desde 2022."),
             T("Reached 3,000+ clients and $50K MRR in 12 months. The company grew from 2 to 15 people; I personally hired the engineering team on the ground in India, 6 at first and 11 by the acquisition.",
               "Alcanzamos más de 3.000 clientes y 50.000 $ de MRR en 12 meses. La empresa pasó de 2 a 15 personas; yo mismo contraté al equipo de ingeniería sobre el terreno en India: 6 al principio y 11 en el momento de la adquisición."),
             T("As VP of Engineering at Inunity, ran engineering for a business-texting and SMS portfolio (Textline under HIPAA and SOC 2, Textedly, Mozeo); integrated the platform with no customer interruption and consolidated duplicate Twilio, SendGrid, Salesforce, HubSpot and Intercom integrations into shared services.",
@@ -285,7 +285,7 @@ MILESTONES = [
      "title": T("Altisource exits Buy-Renovate-Lease-Sell", "Altisource sale del negocio Buy-Renovate-Lease-Sell"),
      "sub": T("The platform behind it was one I built", "La plataforma que lo sustentaba era una que construí"),
      "keywords": "buy-renovate-lease-sell brls exit salida altisource m&a"},
-    {"id": "pointillist-carveout", "role": "altisource", "date": (2019, None), "anchor": "",
+    {"id": "pointillist-carveout", "role": "altisource", "date": (2019, 9), "anchor": "",
      "title": T("Pointillist carved out", "Escisión de Pointillist"),
      "sub": T("Became a standalone company", "Pasó a ser una empresa independiente"),
      "keywords": "pointillist carve-out carve out escision escisión altisource m&a genesys"},
@@ -755,14 +755,14 @@ COMPANY_PAGES = {
              "p": T("On October 9, 2015, Altisource closed its acquisition of GoldenGator, LLC (doing business as RentRange) and REIsmart, LLC (doing business as Investability), and announced the completed deal on October 13, 2015. I had started at RentRange in 2014, so the acquisition is the point where I moved from a rental-data company into Altisource's engineering organization.",
                     "El 9 de octubre de 2015, Altisource cerró la adquisición de GoldenGator, LLC (que opera como RentRange) y REIsmart, LLC (que opera como Investability), y anunció la operación completada el 13 de octubre de 2015. Yo había empezado en RentRange en 2014, así que la adquisición es el momento en que pasé de una empresa de datos de alquiler a la organización de ingeniería de Altisource."),
              "list": [
-                 T("<strong>RentRange</strong> is the Rental Automated Valuation Model I led, supplying rental home data, analytics and rent-based valuations.",
-                   "<strong>RentRange</strong> es el Modelo de Valoración Automatizada de Alquileres que lideré, y ofrecía datos, analítica y valoraciones basadas en rentas de viviendas en alquiler."),
+                 T("<strong>RentRange</strong> supplied rental home data, analytics and valuations, including the Rental Automated Valuation Model I led.",
+                   "<strong>RentRange</strong> ofrecía datos, analítica y valoraciones de viviendas en alquiler, incluido el Modelo de Valoración Automatizada de Alquileres que lideré."),
                  T("<strong>Investability</strong> was an online platform for investors to search for and acquire residential properties using data and analytics. It ran alongside RentRange at the same time, and is the platform behind the buy-box, property-matching and underwriting work I led.",
                    "<strong>Investability</strong> era una plataforma en línea para que los inversores buscaran y adquirieran propiedades residenciales con datos y analítica. Funcionaba junto a RentRange al mismo tiempo, y es la plataforma detrás del trabajo de buy-box, emparejamiento de propiedades y underwriting que lideré."),
              ]},
             {"h": T("RentRange", "RentRange"),
-             "p": T("RentRange is where I started in 2014. It describes itself as \"a trusted provider in the real estate investment space for over a decade,\" selling property reports, market metric reports, investor lists and property valuation models. The Rental Automated Valuation Model I led is RentRange: the model is the product.",
-                    "RentRange es donde empecé en 2014. Se describe como «a trusted provider in the real estate investment space for over a decade», y vende informes de propiedades, informes de métricas de mercado, listas de inversores y modelos de valoración de propiedades. El Modelo de Valoración Automatizada de Alquileres que lideré es RentRange: el modelo es el producto."),
+             "p": T("RentRange is where I started in 2014. It describes itself as \"a trusted provider in the real estate investment space for over a decade,\" selling property reports, market metric reports, investor lists and property valuation models. RentRange supplied rental home data, analytics and valuations, including the Rental Automated Valuation Model I led.",
+                    "RentRange es donde empecé en 2014. Se describe como «a trusted provider in the real estate investment space for over a decade», y vende informes de propiedades, informes de métricas de mercado, listas de inversores y modelos de valoración de propiedades. RentRange ofrecía datos, analítica y valoraciones de viviendas en alquiler, incluido el Modelo de Valoración Automatizada de Alquileres que lideré."),
              "figure": {"img": "rentrange-2026.png", "h": 600, "href": "https://www.rentrange.com",
                         "alt": T("Screenshot of the RentRange homepage, October 2026: 'Better Decisions Start with Better Rental Data'.",
                                  "Captura de la página de inicio de RentRange, octubre de 2026: «Better Decisions Start with Better Rental Data»."),
@@ -863,7 +863,7 @@ HOME = {
     "education": (T("B.S. Management of Computer Systems", "B.S. en Gestión de Sistemas Informáticos"),
                   "University of Wisconsin-Whitewater, 2011"),
     "contact": T("The best way to reach me is on {linkedin}.", "La mejor forma de contactarme es por {linkedin}."),
-    "languages": T("<strong>Languages:</strong> English (native), Spanish (B2)", "<strong>Idiomas:</strong> inglés (nativo), español (B2)"),
+    "languages": T("<strong>Languages:</strong> English (native), Spanish (professional working proficiency)", "<strong>Idiomas:</strong> inglés (nativo), español (competencia profesional)"),
 }
 
 # ----------------------------------------------------------------------------
