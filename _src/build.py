@@ -301,25 +301,31 @@ def write(rel, text):
 # ---------------------------------------------------------------- timeline page
 
 MONTHS_SHORT = {"en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-                "es": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]}
+                "es": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"]}
+
+
+def mpos(y, m):
+    return y + ((m or 7) - 1) / 12
 
 
 def timeline_events():
-    """Newest-first list of events. Jobs only have years, so a start sits at the
-    beginning of its year and an end near the end; projects use C.AT estimates."""
+    """Newest-first list of events. Jobs are dated to the month; projects use C.AT estimates."""
     now = datetime.date.today()
     ev = []
     for i, r in enumerate(C.ROLES):
-        sy, ey = r["span"]
-        ev.append({"pos": sy + 0.0, "tie": i, "type": "job", "kind": "start", "role": r["id"], "year": sy})
-        if ey:
-            ev.append({"pos": ey + 0.95, "tie": i, "type": "job", "kind": "end", "role": r["id"], "year": ey})
+        (sy, sm), end = r["span"]
+        ev.append({"pos": mpos(sy, sm), "tie": i, "type": "job", "kind": "start", "role": r["id"], "year": sy, "month": sm})
+        if end:
+            ev.append({"pos": mpos(*end) + 0.02, "tie": i, "type": "job", "kind": "end", "role": r["id"], "year": end[0], "month": end[1]})
         else:
-            ev.append({"pos": now.year + (now.month - 1) / 12 + 0.06, "tie": i, "type": "job", "kind": "now",
-                       "role": r["id"], "year": now.year})
+            ev.append({"pos": mpos(now.year, now.month) + 0.06, "tie": i, "type": "job", "kind": "now",
+                       "role": r["id"], "year": now.year, "month": now.month})
+    E = C.EARLIER
+    ev.append({"pos": E["span"][0] + 0.0, "tie": 0, "type": "job", "kind": "start", "role": "earlier", "year": E["span"][0], "month": None})
+    ev.append({"pos": E["span"][1] + 0.5, "tie": 0, "type": "job", "kind": "end", "role": "earlier", "year": E["span"][1], "month": None})
     for i, m_ in enumerate(C.MILESTONES):
         y, m = m_["date"]
-        ev.append({"pos": y + (m - 1) / 12 + 0.015, "tie": i, "type": "job", "kind": "milestone", "milestone": m_,
+        ev.append({"pos": (y + (m - 1) / 12 + 0.015) if m else y + 0.4, "tie": i, "type": "job", "kind": "milestone", "milestone": m_,
                    "role": m_["role"], "year": y, "month": m})
     for i, p in enumerate(C.PROJECTS):
         y, m = p["at"]
@@ -333,24 +339,39 @@ def timeline_events():
     return ev
 
 
+def my(e, lang):
+    return f'{MONTHS_SHORT[lang][e["month"] - 1]} {e["year"]}' if e.get("month") else str(e["year"])
+
+
+def status_label(p, lang):
+    return ui(p["status"], lang) if p.get("status") else ""
+
+
 def event_html(e, lang):
     base = home(lang)
     if e["type"] == "job" and e["kind"] == "milestone":
         r, m_ = ROLE[e["role"]], e["milestone"]
-        when = f'{MONTHS_SHORT[lang][e["month"] - 1]} {e["year"]}'
+        when = my(e, lang)
+        anchor = "#" + m_["anchor"] if m_.get("anchor") else ""
         return (f'<li class="ev job milestone" data-type="job" data-role="{r["id"]}">'
                 f'<div class="ev-meta"><span class="k">{"Milestone" if lang == "en" else "Hito"}</span><span class="d">{h(when)}</span></div>'
-                f'<a class="ttl" href="{page_path(lang, r["page"])}#acquisition">{h(tr(m_["title"], lang))}</a>'
+                f'<a class="ttl" href="{page_path(lang, r["page"])}{anchor}">{h(tr(m_["title"], lang))}</a>'
                 f'<span class="sub">{h(tr(m_["sub"], lang))}</span></li>')
+    if e["type"] == "job" and e["role"] == "earlier":
+        E = C.EARLIER
+        k = ui("tl_started" if e["kind"] == "start" else "tl_ended", lang)
+        return (f'<li class="ev job {e["kind"]}" data-type="job" data-role="earlier">'
+                f'<div class="ev-meta"><span class="k">{h(k)}</span><span class="d">{e["year"]}</span></div>'
+                f'<a class="ttl" href="{home(lang)}#earlier">{h(tr(E["title"], lang))} · {h(E["company"])}</a></li>')
     if e["type"] == "job":
         r = ROLE[e["role"]]
         if e["kind"] == "now":
             k, d = ui("tl_now", lang), ui("present", lang)
         else:
-            k, d = ui("tl_started" if e["kind"] == "start" else "tl_ended", lang), str(e["year"])
+            k, d = ui("tl_started" if e["kind"] == "start" else "tl_ended", lang), my(e, lang)
         title = f'{h(tr(r["title"], lang))} · {h(r["company"])}'
         if e["kind"] == "start" and r.get("start_title"):
-            title = f'{h(tr(r["title"], lang))} · {h(tr(r["start_title"], lang))}'
+            title = h(tr(r["start_title"], lang))
         return (f'<li class="ev job {e["kind"]}" data-type="job" data-role="{r["id"]}">'
                 f'<div class="ev-meta"><span class="k">{h(k)}</span><span class="d">{h(d)}</span></div>'
                 f'<a class="ttl" href="{page_path(lang, r["page"])}">{title}</a></li>')
@@ -360,7 +381,7 @@ def event_html(e, lang):
         return (f'<li class="ev project" data-type="project" data-role="{r["id"]}">'
                 f'<div class="ev-meta"><span class="k">{h(ui("tl_kind_project", lang))}</span><span class="d">~{e["year"]}</span></div>'
                 f'<a class="ttl" href="{base}?project={p["id"]}#p-{p["id"]}">{h(tr(p["title"], lang))}</a>'
-                f'<span class="sub">{h(r["company"])}{(" · " + ui("in_progress", lang)) if p.get("status") else ""}</span></li>')
+                f'<span class="sub">{h(r["company"])}{(" · " + status_label(p, lang)) if p.get("status") else ""}</span></li>')
     p = e["press"]
     when = f'{MONTHS_SHORT[lang][e["month"] - 1]} {e["year"]}'
     return (f'<li class="ev press" data-type="press">'
@@ -381,6 +402,7 @@ def build_timeline(lang):
         f'''<label class="tl-chip"><input type="checkbox" data-tl="{k}" checked><span>{h(ui("tl_" + k, lang))}</span></label>'''
         for k in ("job", "project", "press"))
     legend = "".join(f'<li data-role="{r["id"]}"><i></i>{h(r["company"])}</li>' for r in C.ROLES)
+    legend += f'<li data-role="earlier"><i></i>{h(tr(C.EARLIER["label"], lang))}</li>'
     base = home(lang)
     body = f'''    <p class="crumb">{a(base, "Benjamin Fuller")} / {h(ui("timeline_h", lang))}</p>
     <h1 class="page-title">{h(ui("timeline_h", lang))}</h1>
@@ -446,6 +468,19 @@ def role_html(role, lang):
       </article>'''
 
 
+def earlier_html(lang):
+    E = C.EARLIER
+    return f'''      <article class="job earlier" id="earlier">
+        <div class="job-head">
+          <div>
+            <h3>{h(tr(E["title"], lang))} <span class="co">· {h(E["company"])}</span></h3>
+            <div class="when">{h(tr(E["label"], lang))}</div>
+          </div>
+        </div>
+        <p>{h(tr(E["text"], lang))}</p>
+      </article>'''
+
+
 def project_html(p, lang):
     role = ROLE[p["role"]]
     skills = " ".join(skill_link(s, lang) for s in p["skills"])
@@ -454,7 +489,7 @@ def project_html(p, lang):
         stack = (f'<h4>{h(ui("tech", lang))}</h4><div class="tags">'
                  + " ".join(skill_link(s, lang) for s in p["stack"]) + "</div>")
     allskills = " ".join(p["skills"] + p["stack"])
-    badge = f'<em class="status">{h(ui("in_progress", lang))}</em> ' if p.get("status") else ""
+    badge = f'<em class="status">{h(status_label(p, lang))}</em> ' if p.get("status") else ""
     return f'''        <article class="proj" id="p-{p["id"]}" data-company="{p["role"]}" data-skills="{allskills}">
           <div class="proj-meta"><a class="co-chip" href="{home(lang)}?company={p["role"]}#projects" data-company="{p["role"]}">{h(role["company"])}</a><span>{badge}{h(tr(p["when"], lang))}</span></div>
           <h3>{h(tr(p["title"], lang))}</h3>
@@ -544,7 +579,7 @@ def build_home(lang):
         f"        <li><strong>{h(tr(t, lang))}</strong>{h(tr(d, lang))}</li>" for t, d in H["pillars"])
     strip = "\n".join(f"      <div><b>{h(tr(k, lang))}</b>{h(tr(v, lang))}</div>" for k, v in H["strip"])
     about = "\n".join(f"      <p>{h(tr(p, lang))}</p>" for p in H["about"])
-    roles = "\n\n".join(role_html(r, lang) for r in C.ROLES)
+    roles = "\n\n".join(role_html(r, lang) for r in C.ROLES) + "\n\n" + earlier_html(lang)
     cards = "\n".join(project_html(p, lang) for p in C.PROJECTS)
     press = "\n".join(
         f'''        <li>
@@ -777,17 +812,20 @@ def build_index(lang):
         add("role", f'{plain(tr(r["title"], lang))} · {r["company"]}', tr(r["when"], lang), f"{base}#{r['id']}", k)
         add("role", f'{r["company"]}: ' + ("company page" if lang == "en" else "página de la empresa"),
             tr(r["when"], lang), page_path(lang, r["page"]), r["company"] + " screenshots links")
+    E = C.EARLIER
+    add("role", f'{tr(E["title"], lang)} · {E["company"]}', tr(E["label"], lang), f"{base}#earlier",
+        plain(tr(E["text"], lang)) + " payments emv pci 2011")
     for q in C.FAQ:
         add("faq", tr(q["q"], lang), ui("faq_h", lang), f"{base}#q-{q['id']}", tr(q["a"], lang))
     for m_ in C.MILESTONES:
         r = ROLE[m_["role"]]
-        add("role", tr(m_["title"], lang), f'{MONTHS_SHORT[lang][m_["date"][1] - 1]} {m_["date"][0]}',
-            f'{page_path(lang, r["page"])}#acquisition', "rentrange investability goldengator reismart acquisition adquisicion adquisición altisource 2015")
+        add("role", tr(m_["title"], lang), (f'{MONTHS_SHORT[lang][m_["date"][1] - 1]} {m_["date"][0]}' if m_["date"][1] else str(m_["date"][0])),
+            page_path(lang, r["page"]) + ("#" + m_["anchor"] if m_.get("anchor") else ""), m_["keywords"])
     for p in C.PROJECTS:
         r = ROLE[p["role"]]
         k = " ".join([skill_name(s, lang) for s in p["skills"] + p["stack"]]
                      + [tr(p["summary"], lang), tr(p["outcome"], lang), tr(p["problem"], lang), tr(p["approach"], lang)])
-        add("project", tr(p["title"], lang), f'{r["company"]} · {tr(p["when"], lang)}' + (f' · {ui("in_progress", lang)}' if p.get("status") else ""), f"{base}?project={p['id']}#p-{p['id']}", k)
+        add("project", tr(p["title"], lang), f'{r["company"]} · {tr(p["when"], lang)}' + (f' · {status_label(p, lang)}' if p.get("status") else ""), f"{base}?project={p['id']}#p-{p['id']}", k)
     for s in C.SKILLS:
         sid = s[0]
         n, rr = len(USE_P.get(sid, [])), len(USE_R.get(sid, []))

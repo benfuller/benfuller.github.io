@@ -257,6 +257,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 [data-role="onemata"] { --c: var(--c-onemata); }
 [data-role="insidepartners"] { --c: var(--c-insidepartners); }
 [data-role="nymblr"] { --c: var(--c-nymblr); }
+[data-role="earlier"] { --c: var(--muted); }
 .vt { list-style: none; margin: 0; padding: 0 0 0 38px; position: relative; }
 .vt::before { content: ""; position: absolute; left: 11px; top: 4px; bottom: 4px; width: 2px; background: var(--line); border-radius: 2px; }
 .vt li[hidden] { display: none; }
