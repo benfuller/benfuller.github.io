@@ -378,8 +378,9 @@ def event_html(e, lang):
     if e["type"] == "project":
         p = e["project"]
         r = ROLE[p["role"]]
+        pd = f'{MONTHS_SHORT[lang][p["at"][1] - 1]} {p["at"][0]}' if p.get("exact") else f'~{e["year"]}'
         return (f'<li class="ev project" data-type="project" data-role="{r["id"]}">'
-                f'<div class="ev-meta"><span class="k">{h(ui("tl_kind_project", lang))}</span><span class="d">~{e["year"]}</span></div>'
+                f'<div class="ev-meta"><span class="k">{h(ui("tl_kind_project", lang))}</span><span class="d">{pd}</span></div>'
                 f'<a class="ttl" href="{base}?project={p["id"]}#p-{p["id"]}">{h(tr(p["title"], lang))}</a>'
                 f'<span class="sub">{h(r["company"])}{(" · " + status_label(p, lang)) if p.get("status") else ""}</span></li>')
     p = e["press"]
@@ -451,7 +452,7 @@ def role_html(role, lang):
         f'<button type="button" class="skills-toggle" aria-expanded="false" aria-controls="{sid}" hidden>'
         f'{h(ui("role_skills", lang))} <span class="count">{len(role["skills"])}</span><span class="chev" aria-hidden="true"></span></button>'
         f'{a(f"{home(lang)}?company={role["id"]}#projects", related_projects(lang, nproj))}')
-    bullets = "\n".join(f"          <li>{rich(tr(b, lang), lang)}</li>" for b in role["bullets"])
+    bullets = bullets_html(role, lang, "        ")
     return f'''      <article class="job" id="{role["id"]}">
         <div class="job-head">
           <a class="logos" href="{page_path(lang, role["page"])}" aria-label="{esc(ui("company_page", lang))}: {esc(role["company"])}" title="{esc(ui("company_page", lang))}: {esc(role["company"])}">{logos(role)}</a>
@@ -460,9 +461,7 @@ def role_html(role, lang):
             <div class="when">{role_meta(role, lang)}</div>
           </div>
         </div>
-        <ul>
 {bullets}
-        </ul>
         <div class="job-actions">{actions}</div>
         <div class="tags skills-panel" id="{sid}">{chips}</div>
       </article>'''
@@ -479,6 +478,28 @@ def earlier_html(lang):
         </div>
         <p>{h(tr(E["text"], lang))}</p>
       </article>'''
+
+
+def real_bullets(role):
+    return [b for b in role["bullets"] if not (isinstance(b, dict) and "h" in b)]
+
+
+def bullets_html(role, lang, pad=""):
+    """Bullets as one or more <ul>; a {"h": T} item in role["bullets"] starts a small subheading."""
+    out, cur = [], []
+
+    def flush():
+        if cur:
+            out.append(f"{pad}<ul>\n" + "\n".join(cur) + f"\n{pad}</ul>")
+            cur.clear()
+    for b in role["bullets"]:
+        if isinstance(b, dict) and "h" in b:
+            flush()
+            out.append(f'{pad}<h4 class="sub">{h(tr(b["h"], lang))}</h4>')
+        else:
+            cur.append(f"{pad}  <li>{rich(tr(b, lang), lang)}</li>")
+    flush()
+    return "\n".join(out)
 
 
 def project_html(p, lang):
@@ -700,7 +721,7 @@ def build_company(lang, key):
             parts.append("<ul>" + "".join(f"<li>{h(tr(i, lang))}</li>" for i in b["list"]) + "</ul>")
         sec_id = ' id="acquisition"' if "acquisition" in tr(b["h"], "en").lower() and "After" not in tr(b["h"], "en") else ""
         blocks.append(f"    <section{sec_id}>\n      " + "\n      ".join(parts) + "\n    </section>")
-    bullets = "".join(f"<li>{rich(tr(b, lang), lang)}</li>" for b in role["bullets"])
+    bullets = bullets_html(role, lang, "      ")
     projs = [p for p in C.PROJECTS if p["role"] == role["id"]]
     plist = "".join(
         f'<li><a href="{base}?project={p["id"]}#p-{p["id"]}">{h(tr(p["title"], lang))}</a>'
@@ -731,7 +752,7 @@ def build_company(lang, key):
 
     <section>
       <h2>{h(ui("what_i_did", lang))}</h2>
-      <ul>{bullets}</ul>
+{bullets}
     </section>
 
     <section>
@@ -808,7 +829,7 @@ def build_index(lang):
     add("section", tr(C.UI["what_h"], lang), "", f"{base}#what-i-do")
     add("section", tr(C.UI["edu_h"], lang), "", f"{base}#education", "university wisconsin")
     for r in C.ROLES:
-        k = " ".join([skill_name(s, lang) for s in r["skills"]] + [plain(tr(b, lang)) for b in r["bullets"]])
+        k = " ".join([skill_name(s, lang) for s in r["skills"]] + [plain(tr(b, lang)) for b in real_bullets(r)])
         add("role", f'{plain(tr(r["title"], lang))} · {r["company"]}', tr(r["when"], lang), f"{base}#{r['id']}", k)
         add("role", f'{r["company"]}: ' + ("company page" if lang == "en" else "página de la empresa"),
             tr(r["when"], lang), page_path(lang, r["page"]), r["company"] + " screenshots links")

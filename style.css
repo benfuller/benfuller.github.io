@@ -155,6 +155,7 @@ details > summary { cursor: pointer; }
 .proj details { margin-top: 10px; font-size: 15px; }
 .proj summary { color: var(--accent); }
 .proj dl { margin: 10px 0 0; }
+h4.sub { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 18px 0 6px; font-weight: 600; }
 .proj dt, .proj h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 12px 0 0; font-weight: 600; }
 .proj dd { margin: 2px 0 0; }
 
