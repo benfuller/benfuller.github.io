@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- Source of media/resumes/Benjamin_Fuller_Resume.pdf. Rebuild from the repo root: weasyprint _src/resume.html media/resumes/Benjamin_Fuller_Resume.pdf -->
+<html lang=en><meta charset=utf-8><title>Benjamin Fuller Resume</title><style>@page{size:letter;margin:.6in .58in}body{font:9.35pt/1.31 'Liberation Sans';color:#1a1a1a;margin:0}
+h1{font-size:17pt;margin:0 0 3pt}.t{font-weight:bold;color:#2a4d69;font-size:10pt;margin:0 0 3pt}.c{margin:0 0 4pt}
+h2{font-size:10pt;letter-spacing:.5pt;color:#2a4d69;border-bottom:.8pt solid #2a4d69;margin:10pt 0 4pt;padding-bottom:1pt;break-after:avoid}
+h3{font-size:9.6pt;margin:8pt 0 2pt;break-after:avoid}h4{font:italic 9.35pt 'Liberation Sans';margin:3pt 0 1pt;break-after:avoid}
+p{margin:0 0 3pt}ul{margin:1pt 0 3pt;padding-left:15pt}li{margin:0 0 1pt;break-inside:avoid}p{orphans:2;widows:2}</style>
+<h1>Benjamin Fuller</h1>
+<p class=t>VP Engineering · Founder-CTO · Production AI</p>
+<p class=c>Denver and Barcelona | linkedin.com/in/benjamin-fuller-in | benfuller.me | English (native), Spanish (professional) | US citizen with full EU work authorization | Open to remote (US &amp; EU) or relocating</p>
+<h2>SUMMARY</h2>
+<p>Hands-on VP Engineering and two-time co-founder and CTO, building production AI and the teams that ship it. 16+ years building and running production systems, and leading engineering teams since 2014. I’ve built teams from the first hire, directed 50+ engineers during a NASDAQ company’s AWS modernization, and led technical due diligence, integration and separation work on both the buy and sell side. I’ve owned cloud, networking, databases, IT operations and security as an operator, not just a sponsor: a petabyte-scale, multimillion-dollar AWS data platform at Onemata with $1.2M cut from annual spend, an AWS platform built from the first commit at Nymblr, and a regulated clinical lab’s full environment since 2020. I’ve worked around payments since 2011 and design with PCI in mind.</p>
+<p>AI agents are a new kind of operator on that same platform. They need what any privileged operator needs, only enforced harder: their own identity, least-privilege access, approved paths to production, observability, audit trails, budgets and someone accountable when they’re wrong. Today I build and run agents that do real work against production billing, accounting and data systems, with clear lines on what they’re allowed to do unsupervised.</p>
+<h2>WHAT I BRING</h2>
+<p><b>Leadership.</b> Built Onemata’s team from 1 to 15, RentRange’s from 2 to 25+ and Nymblr’s engineering team to 11; led US, India and Europe teams, living in Bangalore and Europe to build them on the ground.</p>
+<p><b>M&amp;A.</b> Led the technology side of six Altisource transactions, technical due diligence and integration through RentRange’s acquisition, and technical due diligence and platform integration for the sale of Nymblr to Inunity.</p>
+<p><b>End-to-end infrastructure ownership.</b> Cloud, network, databases, IT and security at Onemata, Nymblr and a CAP/CLIA clinical lab. Led the AWS migrations at RentRange and across Altisource’s enterprise, the lab’s move from on-premises to Azure with zero downtime, and Onemata’s AWS and Oracle Cloud consolidation.</p>
+<p><b>Infrastructure for AI agents.</b> Per-agent identity and least-privilege credentials, allow-listed tools through MCP, audit logging, human approval on anything consequential, evals before release, and LangSmith tracing. Set review standards for AI-generated code at client engineering teams. Aligned to NIST AI RMF and Colorado’s SB 26-189, with working knowledge of the EU AI Act, and designed against the OWASP LLM Top 10.</p>
+<p><b>Security and compliance.</b> Led SOC 2 at Onemata and SOC-compliant frameworks across Altisource’s business units; HIPAA and CLIA/CAP; PCI-aware design in payments-adjacent businesses since 2011.</p>
+<p><b>Cost.</b> $1.2M annual AWS savings at Onemata; multi-million-dollar reductions in Altisource’s AWS modernization; AI usage and cost monitoring per workflow.</p>
+<h2>EXPERIENCE</h2>
+<h3>InsidePartners.ai (formerly Onit Tech Solutions) | Denver, CO — Co-Founder &amp; CTO | Sep 2020 – Present</h3>
+<p>Two-person AI automation and managed infrastructure firm for regulated and mid-market companies, full-time since October 2025. I own all technical architecture and delivery.</p>
+<h4>AI-native real estate data platform (Oct 2025 – Present, in beta)</h4>
+<ul>
+<li>Designed and built a data platform covering 1M+ rental properties across nine markets: PostgreSQL at the core, LangChain and LangGraph for orchestration, hosted on Railway and being readied for AWS.</li>
+<li>Built operational agents for data loading, cleansing and scheduled collection, plus customer-facing agents for onboarding, search and insights, with LangSmith observability tracking agent behavior, usage and cost.</li>
+<li>Run an operations agent that watches logs and resource usage, manages data pipelines and sends error notifications; it is set up to scale infrastructure, but proposes each change and pages me by SMS for approval before acting (human-in-the-loop).</li>
+<li>Built a custom read-only MCP server with in-house authentication, per-customer permissions, usage metering and tenant isolation enforced in the data model, so agents and clients reach only the data they’re entitled to.</li>
+<li>Added agent security controls: access restrictions, automated risk flagging, and notifications on repeated policy violations.</li>
+<li>Designed the expansion architecture for roughly 15M properties nationwide using AWS Fargate, BigQuery, ClickHouse and Google Cloud IAM.</li>
+</ul>
+<h4>Cloud, network, security and IT operations: HIPAA-regulated, CAP/CLIA-accredited clinical laboratory (2020 – Present)</h4>
+<ul>
+<li>Own cloud, networking, firewalls, security, disaster recovery and IT operations for a high-complexity diagnostics and clinical-trials lab under HIPAA: 99.9% uptime, zero findings across every CLIA inspection and zero security incidents.</li>
+<li>Migrated the full on-premises environment to Azure with zero downtime: VMs, storage, Entra ID, VPN Gateway, Azure Firewall and Key Vault, with role-based access and encryption at rest and in transit.</li>
+<li>Refreshed switches, routers, wireless and the desktop and laptop fleet; ran helpdesk; led identity, network and data integration after the lab’s acquisition by a global diagnostics group.</li>
+</ul>
+<h4>AI automation and governance engagements</h4>
+<ul>
+<li>Built a multi-agent billing and payments system for a teletherapy company (Nov 2025 – Apr 2026): session notes flow into the EHR, where a billing agent picks them up and routes each to a specialist agent for insurance, self-pay or other payment platforms. Cut a three-day process to four hours, with per-agent credentials, audit logs and human approval on high-stakes steps.</li>
+<li>Shipped a production RAG chatbot for an estate-settlement software company (Jan – Mar 2026), with acceptance testing and full handover.</li>
+<li>Served as fractional AI lead for a downtown public improvement district (Dec 2025 – Jun 2026); delivered NIST AI RMF-aligned AI inventories and impact assessments across clients.</li>
+<li>Engagements have surfaced $163K to $585K in annual operating-cost savings per client.</li>
+</ul>
+<h3>Inunity (acquired Nymblr) | Remote — VP of Engineering | Oct 2023 – Oct 2025</h3>
+<p>Portfolio of business-texting SaaS brands: Textline (HIPAA and SOC 2), Textedly and Mozeo (high-volume SMS API).</p>
+<ul>
+<li>Led 10+ engineers across the US, India and Europe; integrated the Nymblr platform into Inunity’s live multi-product platform (Rails, AWS) with no customer interruption.</li>
+<li>Worked with engineering and product leadership to implement security and compliance controls, including HIPAA-related requirements, on healthcare and telecommunications messaging products carrying sensitive customer data.</li>
+<li>Stayed accountable for my teams’ infrastructure after the acquisition, with execution through Inunity’s DevOps manager.</li>
+<li>Consolidated duplicate vendor integrations (Twilio, SendGrid, Salesforce, HubSpot, Intercom) into shared microservices across brands, reducing vendor sprawl and operational surface.</li>
+</ul>
+<h3>Nymblr | Denver, CO / Remote — Co-Founder &amp; CTO | May 2022 – Oct 2023</h3>
+<ul>
+<li>Designed, built and ran the company’s AWS infrastructure from the first commit, owning cloud operations, networking, databases, IT and security: Amplify, Lambda, Fargate, API Gateway, Cognito, IAM, DynamoDB, S3, Redshift and OpenSearch, with CloudFormation, AWS CI/CD pipelines and CloudWatch.</li>
+<li>Delivered 135M+ contacts refreshed daily with sub-second search, and an OpenAI-driven lead-scoring engine in production from 2022.</li>
+<li>Reached 3,000+ clients and $50K MRR in 12 months; grew the company from 2 to 15 people, personally hired the engineering team (6 initial hires, 11 by acquisition), and led technical due diligence through the sale to Inunity.</li>
+</ul>
+<h3>Onemata | Denver, CO — Head of Engineering | Aug 2020 – Apr 2022</h3>
+<p>First engineering hire at a high-volume mobile location data company. Built a 15-person organization across Denver and Europe: six direct reports, including a DevSecOps manager, plus a European engineering manager leading seven.</p>
+<h4>Infrastructure, security and operations</h4>
+<ul>
+<li>Owned cloud, networking, databases, IT operations and security end to end, including an AWS environment running up to $1.6M a month, and personally ran 24/7 monitoring, scaling, capacity planning, incident response and on-call, before bringing on a DevSecOps manager and handing areas over.</li>
+<li>Led SOC 2 and consolidated AWS and Oracle Cloud environments.</li>
+<li>Cut $1.2M a year from AWS spend through S3 retention and tiering (Infrequent Access, Glacier), containerized workloads on Fargate, Spot capacity and right-sizing.</li>
+</ul>
+<h4>Data platform</h4>
+<ul>
+<li>Personally architected and built a petabyte-scale AWS pipeline for ingestion, processing, storage and distribution across multiple customers and vendors (Kafka, Spark, Hadoop, ECS, Python, .NET/C#).</li>
+<li>Rebuilt location data processing as queue- and Kafka-driven pipelines, cutting delivery from more than two days to minutes for real-time customers, with separate tiers for fraud-screened and heavily transformed data.</li>
+<li>Cut client onboarding from 3+ months to under 24 hours with a self-serve streaming portal; built the infrastructure that turned historical data into $5M+ in new revenue.</li>
+</ul>
+<h4>Developer enablement and machine learning</h4>
+<ul>
+<li>Built internal developer tools (Python, AWS SDK/CDK, command-line scripting) that automated environment provisioning, secure cloud access and deployments, cutting developer setup to less than a day.</li>
+<li>Built ML fraud and bot detection on Spark and Hadoop with graph and time-series databases, with rules engines filtering traffic before the models and fact-checking output after; served to customers through a REST API using location, IP and behavioral data, and used to screen out low-quality vendors.</li>
+</ul>
+<h3>Altisource (NASDAQ: ASPS) | Denver, CO + Bangalore — Senior Manager, Product Development Owner | Oct 2015 – Aug 2020</h3>
+<ul>
+<li>Led the 2016–2017 enterprise AWS modernization from the core IT team, directing 50+ engineers through directors and engineering managers: standardized infrastructure (CloudFormation), SOC-compliant security frameworks and multi-million-dollar cost reductions.</li>
+<li>Led a core team of 5–10 across four business units; lived in Bangalore to build and mentor the team there.</li>
+<li>Led the technology side of six transactions: the RentRange and Investability and the Granite acquisitions, the Pointillist carve-out, the Nationwide Credit sale to Transworld Systems, and the exits of the Buy-Renovate-Lease-Sell business (whose platform I built) and Owners.com.</li>
+<li>Built ML image classification on Google Cloud (Cloud Vision API, AutoML Vision) for property condition and document sorting, and investor analytics platforms on Spark, Java/Spring Boot, Airflow and Redshift.</li>
+</ul>
+<h3>RentRange (acquired by Altisource) | Denver, CO — Manager, Technology | Aug 2014 – Oct 2015</h3>
+<ul>
+<li>Grew engineering from 2 to 25+; migrated from DigitalOcean and on-premises to AWS and built the DevSecOps practice from scratch. Led technical due diligence and integration through the acquisition.</li>
+</ul>
+<h2>EARLIER CAREER</h2>
+<p><b>Lead Engineer</b>, Cairnstack Software, Littleton, CO (Nov 2011 – Aug 2014). Led development of track-and-trace and traceability systems, managed the Android app project for LeafTrack (seed-to-shelf traceability for produce and pharmaceuticals), and wrote RFP responses.</p>
+<p><b>Technical Editor &amp; Webmaster</b>, Mobile Marketing &amp; Technology Magazine and its Mobile Payments Conference series (2011–2013). Ran the websites and conference technology and wrote articles as the US began its EMV migration.</p>
+<p><b>IT Manager</b>, Simonswerk NA, Whitewater, WI (2011). Set up all IT for the company’s new facility, and installed the network cabling and phone system myself.</p>
+<p><b>IT Manager</b>, Winkhaus NA, Whitewater, WI (2009–2010). Ran network, servers, workstations, business software and user support.</p>
+<p><b>Interim Computer Lab &amp; Classroom Coordinator</b>, University of Wisconsin-Whitewater (2008–2009). Managed 30+ employees and the technology in 100+ classrooms and 35+ computer labs.</p>
+<h2>SKILLS</h2>
+<ul>
+<li><b>Cloud infrastructure:</b> AWS (ECS, Fargate, Lambda, Amplify), Azure, Google Cloud, Oracle Cloud, Railway, Docker</li>
+<li><b>AI and agent development:</b> LangGraph, LangChain, LangSmith, MCP, Anthropic, OpenAI, RAG, n8n</li>
+<li><b>AI infrastructure and LLMOps:</b> agent identity and permissions, observability, guardrails, evals, usage and cost monitoring, human-in-the-loop, NIST AI RMF, EU AI Act, OWASP LLM Top 10</li>
+<li><b>Data infrastructure:</b> Kafka, Spark, Hadoop, Airflow, PostgreSQL, SQL Server, MySQL, Snowflake, Redshift, BigQuery, DynamoDB, Elasticsearch/OpenSearch, graph and time-series databases</li>
+<li><b>Platform engineering:</b> infrastructure as code (CloudFormation, AWS CDK), AWS SDK, CI/CD, containerization, microservices, REST APIs, automated provisioning, Python, Bash, TypeScript, C#/.NET, Java, SQL</li>
+<li><b>Security and compliance:</b> IAM, access management, least privilege, DevSecOps, SOC 2, HIPAA, CLIA/CAP, PCI-aware design, tenant isolation, encryption</li>
+<li><b>Network and IT:</b> firewalls, VPN, switching and wireless, Entra ID, endpoint fleet, helpdesk</li>
+<li><b>Operations:</b> CloudWatch, 24/7 production monitoring, incident response, on-call, disaster recovery, capacity planning, cost optimization (FinOps)</li>
+<li><b>Leadership:</b> hiring and mentoring, distributed teams, M&amp;A integration, budget and vendor management</li>
+</ul>
+<h2>EDUCATION</h2>
+<p>B.S. Management of Computer Systems · University of Wisconsin-Whitewater · 2011</p>
+</html>
