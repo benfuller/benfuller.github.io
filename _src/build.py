@@ -475,6 +475,8 @@ def earlier_html(lang):
 
 
 def earlier_entry_html(E, lang):
+    items = "\n".join(f"          <li>{h(tr(b, lang))}</li>" for b in E.get("bullets", []))
+    bullets = f"\n        <ul>\n{items}\n        </ul>" if items else ""
     return f'''      <article class="job earlier" id="{E["id"]}">
         <div class="job-head">
           <div>
@@ -482,7 +484,7 @@ def earlier_entry_html(E, lang):
             <div class="when">{h(tr(E["when"], lang))}</div>
           </div>
         </div>
-        <p>{h(tr(E["text"], lang))}</p>
+        <p>{h(tr(E["text"], lang))}</p>{bullets}
       </article>'''
 
 
@@ -841,7 +843,7 @@ def build_index(lang):
             tr(r["when"], lang), page_path(lang, r["page"]), r["company"] + " screenshots links")
     for E in C.EARLIER:
         add("role", f'{tr(E["title"], lang)} · {E["company"]}', tr(E["when"], lang), f"{base}#{E['id']}",
-            plain(tr(E["text"], lang)) + " " + E["keywords"])
+            " ".join([plain(tr(x, lang)) for x in [E["text"]] + E.get("bullets", [])] + [E["keywords"]]))
     for q in C.FAQ:
         add("faq", tr(q["q"], lang), ui("faq_h", lang), f"{base}#q-{q['id']}", tr(q["a"], lang))
     for m_ in C.MILESTONES:
