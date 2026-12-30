@@ -6,10 +6,13 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H = 1200, 630
 BG, FG, MUTED, ACCENT = (18, 19, 21), (232, 232, 230), (154, 157, 163), (122, 176, 255)
-FONT = next(p for p in ("/System/Library/Fonts/Helvetica.ttc", "/Library/Fonts/Arial.ttf") if os.path.exists(p))
+FONT = next(p for p in ("/System/Library/Fonts/Helvetica.ttc", "/Library/Fonts/Arial.ttf",
+                          "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf") if os.path.exists(p))
 
 
 def font(size, bold=False):
+    if bold and FONT.endswith("LiberationSans-Regular.ttf"):
+        return ImageFont.truetype(FONT.replace("Regular", "Bold"), size)
     try:
         return ImageFont.truetype(FONT, size, index=1 if bold else 0)
     except Exception:
@@ -33,8 +36,8 @@ img.paste(hs, (90, (H - S) // 2), mask)
 
 x = 450
 d.text((x, 150), "Benjamin Fuller", font=font(78, True), fill=FG)
-d.text((x, 258), "Engineering Leader · Founder-CTO", font=font(34), fill=MUTED)
-d.text((x, 306), "AI-Native Builder", font=font(34), fill=MUTED)
+d.text((x, 258), "VP Engineering · Founder-CTO", font=font(34), fill=MUTED)
+d.text((x, 306), "Production AI", font=font(34), fill=MUTED)
 line = "Building production AI and the teams that ship it."
 d.text((x, 392), line, font=font(31), fill=FG)
 d.text((x, 520), "benfuller.me", font=font(30, True), fill=ACCENT)

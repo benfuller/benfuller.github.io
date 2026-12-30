@@ -320,9 +320,12 @@ def timeline_events():
         else:
             ev.append({"pos": mpos(now.year, now.month) + 0.06, "tie": i, "type": "job", "kind": "now",
                        "role": r["id"], "year": now.year, "month": now.month})
-    E = C.EARLIER
-    ev.append({"pos": E["span"][0] + 0.0, "tie": 0, "type": "job", "kind": "start", "role": "earlier", "year": E["span"][0], "month": None})
-    ev.append({"pos": E["span"][1] + 0.5, "tie": 0, "type": "job", "kind": "end", "role": "earlier", "year": E["span"][1], "month": None})
+    for i, E in enumerate(C.EARLIER):
+        (sy, sm), (ey, em) = E["span"]
+        ev.append({"pos": mpos(sy, sm) if sm else sy + 0.0, "tie": i, "type": "job", "kind": "start", "role": "earlier",
+                   "earlier": E, "year": sy, "month": sm})
+        ev.append({"pos": mpos(ey, em) + 0.02 if em else ey + 0.5, "tie": i, "type": "job", "kind": "end", "role": "earlier",
+                   "earlier": E, "year": ey, "month": em})
     for i, m_ in enumerate(C.MILESTONES):
         y, m = m_["date"]
         ev.append({"pos": (y + (m - 1) / 12 + 0.015) if m else y + 0.4, "tie": i, "type": "job", "kind": "milestone", "milestone": m_,
@@ -358,11 +361,11 @@ def event_html(e, lang):
                 f'<a class="ttl" href="{page_path(lang, r["page"])}{anchor}">{h(tr(m_["title"], lang))}</a>'
                 f'<span class="sub">{h(tr(m_["sub"], lang))}</span></li>')
     if e["type"] == "job" and e["role"] == "earlier":
-        E = C.EARLIER
+        E = e["earlier"]
         k = ui("tl_started" if e["kind"] == "start" else "tl_ended", lang)
         return (f'<li class="ev job {e["kind"]}" data-type="job" data-role="earlier">'
-                f'<div class="ev-meta"><span class="k">{h(k)}</span><span class="d">{e["year"]}</span></div>'
-                f'<a class="ttl" href="{home(lang)}#earlier">{h(tr(E["title"], lang))} · {h(E["company"])}</a></li>')
+                f'<div class="ev-meta"><span class="k">{h(k)}</span><span class="d">{h(my(e, lang))}</span></div>'
+                f'<a class="ttl" href="{home(lang)}#{E["id"]}">{h(tr(E["title"], lang))} · {h(E["company"])}</a></li>')
     if e["type"] == "job":
         r = ROLE[e["role"]]
         if e["kind"] == "now":
@@ -403,7 +406,7 @@ def build_timeline(lang):
         f'''<label class="tl-chip"><input type="checkbox" data-tl="{k}" checked><span>{h(ui("tl_" + k, lang))}</span></label>'''
         for k in ("job", "project", "press"))
     legend = "".join(f'<li data-role="{r["id"]}"><i></i>{h(r["company"])}</li>' for r in C.ROLES)
-    legend += f'<li data-role="earlier"><i></i>{h(tr(C.EARLIER["label"], lang))}</li>'
+    legend += f'<li data-role="earlier"><i></i>{h(tr(C.EARLIER_LABEL, lang))}</li>'
     base = home(lang)
     body = f'''    <p class="crumb">{a(base, "Benjamin Fuller")} / {h(ui("timeline_h", lang))}</p>
     <h1 class="page-title">{h(ui("timeline_h", lang))}</h1>
@@ -468,12 +471,15 @@ def role_html(role, lang):
 
 
 def earlier_html(lang):
-    E = C.EARLIER
-    return f'''      <article class="job earlier" id="earlier">
+    return "\n\n".join(earlier_entry_html(E, lang) for E in C.EARLIER)
+
+
+def earlier_entry_html(E, lang):
+    return f'''      <article class="job earlier" id="{E["id"]}">
         <div class="job-head">
           <div>
             <h3>{h(tr(E["title"], lang))} <span class="co">· {h(E["company"])}</span></h3>
-            <div class="when">{h(tr(E["label"], lang))}</div>
+            <div class="when">{h(tr(E["when"], lang))}</div>
           </div>
         </div>
         <p>{h(tr(E["text"], lang))}</p>
@@ -833,9 +839,9 @@ def build_index(lang):
         add("role", f'{plain(tr(r["title"], lang))} · {r["company"]}', tr(r["when"], lang), f"{base}#{r['id']}", k)
         add("role", f'{r["company"]}: ' + ("company page" if lang == "en" else "página de la empresa"),
             tr(r["when"], lang), page_path(lang, r["page"]), r["company"] + " screenshots links")
-    E = C.EARLIER
-    add("role", f'{tr(E["title"], lang)} · {E["company"]}', tr(E["label"], lang), f"{base}#earlier",
-        plain(tr(E["text"], lang)) + " payments emv pci 2011")
+    for E in C.EARLIER:
+        add("role", f'{tr(E["title"], lang)} · {E["company"]}', tr(E["when"], lang), f"{base}#{E['id']}",
+            plain(tr(E["text"], lang)) + " " + E["keywords"])
     for q in C.FAQ:
         add("faq", tr(q["q"], lang), ui("faq_h", lang), f"{base}#q-{q['id']}", tr(q["a"], lang))
     for m_ in C.MILESTONES:
