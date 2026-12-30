@@ -335,8 +335,8 @@ EARLIER = [
      "bullets": [
          T("Set up all IT for the company's new facility: systems, network, workstations and phones.",
                "Puse en marcha toda la TI de las nuevas instalaciones de la empresa: sistemas, red, puestos de trabajo y telefonía."),
-         T("Selected equipment and vendors, and coordinated cabling, internet and phone installation around the move-in.",
-               "Seleccioné equipos y proveedores, y coordiné el cableado, internet y la telefonía en torno al traslado."),
+         T("Selected equipment and vendors, and installed the network cabling and phone system myself.",
+               "Seleccioné equipos y proveedores, e instalé yo mismo el cableado de red y el sistema telefónico."),
          T("Ran day-to-day IT operations and user support once the facility opened.",
                "Me encargué de las operaciones diarias de TI y del soporte a usuarios una vez abiertas las instalaciones."),
      ],
